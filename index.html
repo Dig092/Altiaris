@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Altiaris — Enterprise Intelligence. Elevated.</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div id="cursor"></div>
+    <div id="cursor-trail"></div>
+
+    <!-- NAV -->
+    <nav id="nav">
+        <a href="#" class="logo">
+            <img src="Images/Logo.png" class="logo-img" width="54" height="54" alt="Altiaris Logo">
+        </a>
+        <ul class="nav-links">
+            <li><a href="#overview">Solutions</a></li>
+            <li><a href="#platform">Platform</a></li>
+            <li><a href="#use-cases">Industries</a></li>
+            <li><a href="#insights">Resources</a></li>
+            <li><a href="#">Company</a></li>
+        </ul>
+        <a href="#cta" class="nav-cta">
+            <span>Get a Demo</span>
+            <span class="dm"></span>
+        </a>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero">
+        <div class="hero-content">
+            <h1 class="hero-h1">Turn intelligence into action</h1>
+            <div class="hero-ctas">
+                <a href="#" class="btn-fill"><span>Request a demo</span><span class="dm"></span></a>
+                <a href="#" class="btn-outline"><span>Run a KPI diagnostic</span><span class="dm"></span></a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <canvas id="hero-canvas"></canvas>
+            <div class="hero-overlay"></div>
+            <div class="pattern45"></div>
+        </div>
+
+    </section>
+
+    <!-- OVERVIEW -->
+    <section id="overview">
+        <div class="overview-grid">
+            <div class="reveal">
+                <h2 class="sec-h" style="font-size: 56px;">Accelerate decisions,<br>initiate action</h2>
+            </div>
+            <div class="reveal" style="transition-delay:0.15s">
+                <p class="sec-body" style="margin-bottom:24px">Enterprises face the critical challenge of acting on
+                    the data available to them. Despite signals from ERP, CRM, operational systems, and third-party
+                    platforms, decisions are delayed and execution depends on manual coordination. The result is
+                    slower response to change, inefficiencies across operations, and decisions that drift away from
+                    business intent.</p>
+                <p class="sec-body">Altiaris powers the shift from insight-driven to <span
+                        style="color:var(--mist);font-weight:400">action-driven enterprises</span> where you drive
+                    decision systems, turn alerts into automated execution, and siloed processes move as one. The
+                    platform enables operational intelligence that connects every decision to an outcome and
+                    continuously improves both.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- VALUE LADDER -->
+    <section id="value-ladder">
+        <div class="container">
+            <div class="vl-layout">
+                <div class="vl-content">
+                    <div class="vl-header">
+                        <h2 class="sec-h" style="text-align: left; margin: 0;">Sense. Decide. Act.</h2>
+                        <p class="sec-body" style="text-align: left;">Leverage our value ladder for a clear execution
+                            roadmap</p>
+                    </div>
+
+                    <div class="vl-accordion">
+                        <div class="vl-box active" data-index="0">
+                            <div class="vl-box-header">
+                                <span>Unify what matters</span>
+                            </div>
+                            <div class="vl-box-body">
+                                <div class="vl-box-body-inner">
+                                    <p>Connect enterprise systems and operational data into a single intelligence
+                                        foundation.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="vl-box" data-index="1">
+                            <div class="vl-box-header">
+                                <span>Understand performance</span>
+                            </div>
+                            <div class="vl-box-body">
+                                <div class="vl-box-body-inner">
+                                    <p>Track business-critical KPIs in real time across functions.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="vl-box" data-index="2">
+                            <div class="vl-box-header">
+                                <span>Decide with context</span>
+                            </div>
+                            <div class="vl-box-body">
+                                <div class="vl-box-body-inner">
+                                    <p>Apply business rules, models, and domain intelligence.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="vl-box" data-index="3">
+                            <div class="vl-box-header">
+                                <span>Act automatically</span>
+                            </div>
+                            <div class="vl-box-body">
+                                <div class="vl-box-body-inner">
+                                    <p>Trigger workflows across systems without delay.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="vl-box" data-index="4">
+                            <div class="vl-box-header">
+                                <span>Improve continuously</span>
+                            </div>
+                            <div class="vl-box-body">
+                                <div class="vl-box-body-inner">
+                                    <p>Learn from outcomes and refine decisions over time.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="vl-visual">
+                    <canvas id="vl-canvas"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PLATFORM -->
+    <section id="platform">
+        <div class="container">
+            <div class="plat-header">
+                <div class="reveal">
+                    <h2 class="sec-h" style="max-width:700px">Experience the impact at every stage of your value
+                        chain</h2>
+                </div>
+                <div class="reveal" style="transition-delay:0.2s">
+                    <a href="#" class="btn-outline" style="font-size:10px;padding:11px 24px">Dive Deeper <span
+                            class="dm" style="width:6px;height:6px"></span></a>
+                </div>
+            </div>
+            <div class="plat-tabs-container reveal">
+                <div class="plat-tabs">
+                    <button class="plat-tab active" data-index="0">01 — Interface</button>
+                    <button class="plat-tab" data-index="1">02 — Automation</button>
+                    <button class="plat-tab" data-index="2">03 — Business Logic</button>
+                    <button class="plat-tab" data-index="3">04 — Foundation</button>
+                    <button class="plat-tab" data-index="4">05 — Connectivity</button>
+                    <button class="plat-tab" data-index="5">06 — Vertical</button>
+                    <button class="plat-tab" data-index="6">07 — Security</button>
+                </div>
+            </div>
+
+            <div class="plat-slider-box reveal" style="transition-delay: 0.1s;">
+                <div class="plat-slide-content">
+                    <div class="plat-left">
+                        <div class="plat-info">
+                            <h3 class="l-name" id="plat-slide-name">Altiaris Pulse</h3>
+                            <p class="l-body" id="plat-slide-body">A unified copilot interface that allows teams to
+                                monitor performance, interact with decisions, and guide outcomes across the enterprise.
+                            </p>
+                        </div>
+
+                    </div>
+                    <div class="plat-right">
+                        <div class="plat-image-wrapper">
+                            <img src="Images/AdobeStock_1853747537.jpeg" alt="Altiaris Product Dashboard"
+                                class="plat-img">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plat-nav-buttons">
+                    <button class="plat-nav-btn prev" aria-label="Previous slide">←</button>
+                    <button class="plat-nav-btn next" aria-label="Next slide">→</button>
+                </div>
+            </div>
+    </section>
+
+    <!-- USE CASES -->
+    <section id="use-cases">
+        <div class="container">
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:60px">
+                <div>
+
+                    <h2 class="sec-h reveal" style="max-width:600px;margin-bottom:0">Elevate operations
+                        with confidence in outcomes</h2>
+                </div>
+            </div>
+            <div class="uc-grid">
+                <!-- Card 1 -->
+                <div class="uc-card reveal">
+                    <div class="uc-visual">
+                        <svg class="uc-ico-iso" viewBox="0 0 200 180" fill="none">
+                            <g stroke="rgba(255,255,255,0.2)" stroke-width="0.8">
+                                <path d="M50 140 L100 115 L150 140 L100 165 Z" />
+                                <path d="M50 140 L50 148 L100 173 L150 148 L150 140" />
+                                <path d="M100 165 L100 173" />
+
+                                <path d="M60 120 L100 100 L140 120 L100 140 Z" stroke="rgba(255,255,255,0.35)" />
+                                <path d="M60 120 L60 128 L100 148 L140 128 L140 120" stroke="rgba(255,255,255,0.35)" />
+                                <path d="M100 140 L100 148" stroke="rgba(255,255,255,0.35)" />
+
+                                <path d="M75 90 L100 77 L125 90 L100 103 Z" stroke="var(--cyan)" stroke-width="1.2" />
+                                <path d="M75 90 L75 95 L100 108 L125 95 L125 90" stroke="var(--cyan)"
+                                    stroke-width="1.2" />
+                                <path d="M100 103 L100 108" stroke="var(--cyan)" stroke-width="1.2" />
+
+                                <circle cx="100" cy="90" r="10" stroke="var(--purple)" stroke-width="0.8" />
+                                <line x1="90" y1="90" x2="110" y2="90" stroke="var(--purple)" stroke-width="0.8" />
+                                <line x1="92" y1="93" x2="108" y2="93" stroke="var(--purple)" stroke-width="0.8" />
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="uc-title">Altiaris Financial Intelligence</div>
+                    <p class="uc-desc">Continuously optimize cash flow, margins, and costs with real-time financial
+                        decisions that accelerate performance and control.</p>
+                    <a href="#" class="link-arr">Know more <span class="dm"
+                            style="width:5px;height:5px;background:var(--cyan)"></span></a>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="uc-card reveal" style="transition-delay:0.07s">
+                    <div class="uc-visual">
+                        <svg class="uc-ico-iso" viewBox="0 0 200 180" fill="none">
+                            <g stroke="rgba(255,255,255,0.2)" stroke-width="0.8">
+                                <path d="M85 85 L100 77 L115 85 L100 93 Z" />
+                                <path d="M85 85 L85 130 L100 138 L115 130 L115 85" />
+                                <path d="M100 93 L100 138" />
+
+                                <path d="M50 115 L65 107 L80 115 L65 123 Z" stroke="rgba(255,255,255,0.35)" />
+                                <path d="M50 115 L50 145 L65 153 L80 145 L80 115" stroke="rgba(255,255,255,0.35)" />
+                                <path d="M65 123 L65 153" stroke="rgba(255,255,255,0.35)" />
+
+                                <path d="M120 115 L135 107 L150 115 L135 123 Z" stroke="rgba(255,255,255,0.35)" />
+                                <path d="M120 115 L120 145 L135 153 L150 145 L150 115"
+                                    stroke="rgba(255,255,255,0.35)" />
+                                <path d="M135 123 L135 153" stroke="rgba(255,255,255,0.35)" />
+
+                                <path d="M92 60 L100 56 L108 60 L100 64 Z" stroke="var(--cyan)" stroke-width="1.2" />
+                                <path d="M92 60 L92 68 L100 72 L108 68 L108 60" stroke="var(--cyan)"
+                                    stroke-width="1.2" />
+                                <path d="M100 64 L100 72" stroke="var(--cyan)" stroke-width="1.2" />
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="uc-title">Altiaris Operations Intelligence</div>
+                    <p class="uc-desc">Improve efficiency and throughput by detecting issues early and triggering
+                        actions that keep operations running at peak performance.</p>
+                    <a href="#" class="link-arr">Know more <span class="dm"
+                            style="width:5px;height:5px;background:var(--cyan)"></span></a>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="uc-card reveal" style="transition-delay:0.14s">
+                    <div class="uc-visual">
+                        <svg class="uc-ico-iso" viewBox="0 0 200 180" fill="none">
+                            <g stroke="rgba(255,255,255,0.2)" stroke-width="0.8">
+                                <path
+                                    d="M60 150 L100 130 L140 150 M60 130 L100 110 L140 130 M60 110 L100 90 L140 110" />
+                                <path d="M60 150 L60 90 L100 70 L140 90 L140 150" />
+                                <path d="M100 130 L100 70" />
+
+                                <line x1="100" y1="70" x2="80" y2="90" stroke="var(--cyan)" stroke-width="1" />
+                                <line x1="100" y1="70" x2="120" y2="90" stroke="var(--cyan)" stroke-width="1" />
+                                <line x1="80" y1="90" x2="100" y2="110" stroke="var(--cyan)" stroke-width="1" />
+                                <line x1="120" y1="90" x2="100" y2="110" stroke="var(--cyan)" stroke-width="1" />
+
+                                <circle cx="100" cy="70" r="3" fill="var(--cyan)" />
+                                <circle cx="80" cy="90" r="3" fill="rgba(255,255,255,0.8)" />
+                                <circle cx="120" cy="90" r="3" fill="rgba(255,255,255,0.8)" />
+                                <circle cx="100" cy="110" r="3" fill="var(--purple)" />
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="uc-title">Altiaris HR & Workforce</div>
+                    <p class="uc-desc">Drive higher productivity and retention by aligning workforce decisions to
+                        real-time performance and utilization insights.</p>
+                    <a href="#" class="link-arr">Know more <span class="dm"
+                            style="width:5px;height:5px;background:var(--cyan)"></span></a>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="uc-card reveal" style="transition-delay:0.21s">
+                    <div class="uc-visual">
+                        <svg class="uc-ico-iso" viewBox="0 0 200 180" fill="none">
+                            <g stroke="rgba(255,255,255,0.2)" stroke-width="0.8">
+                                <path d="M50 140 L50 90 L70 80 L70 130 Z" />
+                                <path d="M75 145 L75 80 L95 70 L95 135 Z" stroke="rgba(255,255,255,0.35)" />
+                                <path d="M100 150 L100 70 L120 60 L120 140 Z" stroke="var(--purple)" stroke-width="1" />
+                                <path d="M125 155 L125 55 L145 45 L145 145 Z" stroke="var(--cyan)" stroke-width="1.2" />
+
+                                <line x1="45" y1="120" x2="155" y2="65" stroke="var(--cyan)" stroke-width="0.8"
+                                    stroke-dasharray="3,3" />
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="uc-title">Altiaris Sales Intelligence</div>
+                    <p class="uc-desc">Increase conversion, accelerate deal cycles, and improve pipeline efficiency
+                        through data-driven, timely sales actions.</p>
+                    <a href="#" class="link-arr">Know more <span class="dm"
+                            style="width:5px;height:5px;background:var(--cyan)"></span></a>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="uc-card reveal" style="transition-delay:0.28s">
+                    <div class="uc-visual">
+                        <svg class="uc-ico-iso" viewBox="0 0 200 180" fill="none">
+                            <g stroke="rgba(255,255,255,0.2)" stroke-width="0.8">
+                                <path d="M50 130 Q100 100 150 130 Q100 160 50 130 Z" />
+                                <path d="M55 105 Q100 75 145 105 Q100 135 55 105 Z" stroke="rgba(255,255,255,0.35)" />
+                                <path d="M60 80 Q100 50 140 80 Q100 110 60 80 Z" stroke="var(--cyan)"
+                                    stroke-width="1.2" />
+
+                                <line x1="100" y1="80" x2="100" y2="130" stroke="var(--purple)"
+                                    stroke-dasharray="1,2" />
+                                <circle cx="100" cy="80" r="3" fill="var(--cyan)" />
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="uc-title">Altiaris Customer Experience</div>
+                    <p class="uc-desc">Boost retention and lifetime value by identifying customer signals early and
+                        acting to improve satisfaction in real time.</p>
+                    <a href="#" class="link-arr">Know more <span class="dm"
+                            style="width:5px;height:5px;background:var(--cyan)"></span></a>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="uc-card reveal" style="transition-delay:0.35s">
+                    <div class="uc-visual">
+                        <svg class="uc-ico-iso" viewBox="0 0 200 180" fill="none">
+                            <g stroke="rgba(255,255,255,0.2)" stroke-width="0.8">
+                                <path d="M50 130 L100 105 L150 130 L100 155 Z" />
+                                <path d="M75 110 L90 102 L105 110 L90 118 Z" stroke="rgba(255,255,255,0.35)" />
+                                <path d="M75 110 L75 125 L90 133 L105 125 L105 110" stroke="rgba(255,255,255,0.35)" />
+                                <path d="M90 118 L90 133" stroke="rgba(255,255,255,0.35)" />
+
+                                <path d="M95 85 L110 77 L125 85 L110 93 Z" stroke="var(--cyan)" stroke-width="1" />
+                                <path d="M95 85 L95 100 L110 108 L125 100 L125 85" stroke="var(--cyan)"
+                                    stroke-width="1" />
+                                <path d="M110 93 L110 108" stroke="var(--cyan)" stroke-width="1" />
+
+                                <path d="M90 118 L110 93" stroke="var(--purple)" stroke-dasharray="2,2" />
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="uc-title">Altiaris Supply Chain</div>
+                    <p class="uc-desc">Reduce costs and disruptions by optimizing supplier performance, inventory, and
+                        fulfillment decisions continuously.</p>
+                    <a href="#" class="link-arr">Know more <span class="dm"
+                            style="width:5px;height:5px;background:var(--cyan)"></span></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PERSONAS -->
+    <section id="personas">
+        <div class="personas-scroll-container">
+            <div class="personas-sticky-content">
+                <div class="pattern45"></div>
+                <div class="container personas-layout"
+                    style="position:relative;z-index:1;height:100%;display:flex;align-items:stretch;">
+
+                    <div class="personas-left">
+                        <h2 class="sec-h" style="max-width:500px">Solve what matters most to you</h2>
+                        <div class="personas-text-wrapper">
+                            <div class="persona-text active" data-index="0">
+                                <div class="p-desc">Align enterprise execution to strategy where every decision drives
+                                    measurable business outcomes.</div>
+                            </div>
+                            <div class="persona-text" data-index="1">
+                                <div class="p-desc">Unify systems and data into a single intelligence layer that turns
+                                    technology investments into business outcomes.</div>
+                            </div>
+                            <div class="persona-text" data-index="2">
+                                <div class="p-desc">Run operations in real time with automated decisions that improve
+                                    efficiency and reduce downtime.</div>
+                            </div>
+                            <div class="persona-text" data-index="3">
+                                <div class="p-desc">Move from insights to action by operationalizing data, models, and
+                                    AI across the enterprise.</div>
+                            </div>
+                            <div class="persona-text" data-index="4">
+                                <div class="p-desc">Detect and act on risk in real time to reduce exposure and
+                                    strengthen compliance.</div>
+                            </div>
+                            <div class="persona-text" data-index="5">
+                                <div class="p-desc">Prevent disruptions before they happen and continuously optimize
+                                    production performance.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="personas-right">
+                        <div class="persona-canvas-wrapper">
+                            <canvas id="persona-canvas"></canvas>
+                        </div>
+                        <div class="persona-titles-wrapper">
+                            <div class="persona-title-block active" data-index="0">
+                                <div class="p-title">CEO</div>
+                            </div>
+                            <div class="persona-title-block" data-index="1">
+                                <div class="p-title">CTO</div>
+                            </div>
+                            <div class="persona-title-block" data-index="2">
+                                <div class="p-title">COO</div>
+                            </div>
+                            <div class="persona-title-block" data-index="3">
+                                <div class="p-title">Chief Data &amp;<br>AI Officer</div>
+                            </div>
+                            <div class="persona-title-block" data-index="4">
+                                <div class="p-title">Chief Risk<br>Officer</div>
+                            </div>
+                            <div class="persona-title-block" data-index="5">
+                                <div class="p-title">Head of<br>Manufacturing</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PERSONAS OPTION 2: THE ROTATING WHEEL -->
+    <section id="personas-opt2" class="personas-scroll-container-opt2">
+        <div class="personas-sticky-content">
+            <div class="pattern45"></div>
+            <div class="container">
+                <div class="personas-layout">
+                    <!-- Left Column: Dynamic text representation -->
+                    <div class="personas-left">
+                        <h2 class="sec-h" style="max-width:500px">Solve what matters most to you (Wheel Option)</h2>
+                        <div class="personas-text-wrapper">
+                            <div class="persona-text-opt2 active" data-index="0">
+                                <div class="p-desc" style="font-size: 16px;">Align enterprise execution to strategy
+                                    where every decision drives measurable business outcomes.</div>
+                            </div>
+                            <div class="persona-text-opt2" data-index="1">
+                                <div class="p-desc" style="font-size: 16px;">Unify systems and data into a single
+                                    intelligence layer that turns technology investments into business outcomes.</div>
+                            </div>
+                            <div class="persona-text-opt2" data-index="2">
+                                <div class="p-desc" style="font-size: 16px;">Run operations in real time with automated
+                                    decisions that improve efficiency and reduce downtime.</div>
+                            </div>
+                            <div class="persona-text-opt2" data-index="3">
+                                <div class="p-desc" style="font-size: 16px;">Move from insights to action by
+                                    operationalizing data, models, and AI across the enterprise.</div>
+                            </div>
+                            <div class="persona-text-opt2" data-index="4">
+                                <div class="p-desc" style="font-size: 16px;">Detect and act on risk in real time to
+                                    reduce exposure and strengthen compliance.</div>
+                            </div>
+                            <div class="persona-text-opt2" data-index="5">
+                                <div class="p-desc" style="font-size: 16px;">Prevent disruptions before they happen and
+                                    continuously optimize production performance.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Rotating Wheel with 6 floating nodes -->
+                    <div class="personas-right-opt2">
+                        <div class="wheel-outer-wrapper">
+                            <div class="personas-wheel">
+                                <div class="wheel-ring"></div>
+                                <div class="wheel-node active" data-index="0" style="--angle: 0deg;">
+                                    <div class="node-dot"></div>
+                                    <div class="node-label">CEO</div>
+                                </div>
+                                <div class="wheel-node" data-index="1" style="--angle: 60deg;">
+                                    <div class="node-dot"></div>
+                                    <div class="node-label">CTO</div>
+                                </div>
+                                <div class="wheel-node" data-index="2" style="--angle: 120deg;">
+                                    <div class="node-dot"></div>
+                                    <div class="node-label">COO</div>
+                                </div>
+                                <div class="wheel-node" data-index="3" style="--angle: 180deg;">
+                                    <div class="node-dot"></div>
+                                    <div class="node-label">CDAIO</div>
+                                </div>
+                                <div class="wheel-node" data-index="4" style="--angle: 240deg;">
+                                    <div class="node-dot"></div>
+                                    <div class="node-label">CRO</div>
+                                </div>
+                                <div class="wheel-node" data-index="5" style="--angle: 300deg;">
+                                    <div class="node-dot"></div>
+                                    <div class="node-label">MFG</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INSIGHTS -->
+    <section id="insights">
+        <div class="container">
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:60px">
+                <div>
+                    <!-- <div class="sec-label reveal">Insights</div> -->
+                    <h2 class="sec-h reveal" style="margin-bottom:0">Featured executive insights</h2>
+                </div>
+            </div>
+            <div class="ins-grid">
+                <div class="ins-card reveal">
+                    <div class="ins-img-wrapper">
+                        <img src="Images/insight_case_study.png" alt="Case Study" class="ins-img">
+                        <div class="ins-tag">Case Study</div>
+                    </div>
+                    <div class="ins-title">How a global nonprofit leveraged cloud, data, and analytics to transform
+                        operations — proving purpose with precision.</div>
+                    <a href="#" class="link-arr">Know more <span class="dm"
+                            style="width:5px;height:5px;background:var(--cyan)"></span></a>
+                </div>
+                <div class="ins-card reveal" style="transition-delay:0.12s">
+                    <div class="ins-img-wrapper">
+                        <img src="Images/insight_whitepaper.png" alt="Whitepaper" class="ins-img">
+                        <div class="ins-tag">Whitepaper</div>
+                    </div>
+                    <div class="ins-title">From Insight to Action: Why Enterprises Need Decision Systems, Not
+                        Dashboards.</div>
+                    <a href="#" class="link-arr">Know more <span class="dm"
+                            style="width:5px;height:5px;background:var(--cyan)"></span></a>
+                </div>
+                <div class="ins-card reveal" style="transition-delay:0.24s">
+                    <div class="ins-img-wrapper">
+                        <img src="Images/insight_blog.png" alt="Blog" class="ins-img">
+                        <div class="ins-tag">Blog</div>
+                    </div>
+                    <div class="ins-title">Closing the Loop: How Real-Time Decisions Are Transforming Enterprise
+                        Operations.</div>
+                    <a href="#" class="link-arr">Know more <span class="dm"
+                            style="width:5px;height:5px;background:var(--cyan)"></span></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section id="cta">
+        <div class="cta-bg">
+            <canvas id="cta-canvas" style="position:absolute;inset:0;width:100%;height:100%"></canvas>
+        </div>
+        <div class="cta-content">
+            <h2 class="cta-h reveal">Ready to turn<br><em>intelligence into action?</em></h2>
+            <div class="reveal" style="transition-delay:0.2s">
+                <a href="#" class="btn-fill" style="font-size:12px;padding:16px 52px;display:inline-flex">
+                    <span>Let's Connect</span>
+                    <span class="dm"></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <a href="#" class="logo" style="text-decoration:none">
+            <img src="Images/Logo.png" class="logo-img" width="44" height="44" alt="Altiaris Logo">
+        </a>
+        <div class="foot-copy">© 2025 Altiaris. All rights reserved.</div>
+        <div class="foot-tag">Enterprise Intelligence. Elevated.</div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
