@@ -452,323 +452,241 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
     });
 })();
 
-// PERSONAS SCROLL & CANVAS ANIMATION
+// PERSONAS MULTI-CANVAS ENGINE
 (function () {
-    const section = document.querySelector('.personas-scroll-container');
-    if (!section) return;
-    const texts = document.querySelectorAll('.persona-text');
-    const titles = document.querySelectorAll('.persona-title-block');
-    const total = texts.length;
-    let activeIndex = 0;
+    const columns = document.querySelectorAll('.persona-col');
+    if (columns.length === 0) return;
 
-    let targetProgress = 0;
-    let smoothProgress = 0;
-
-    window.addEventListener('scroll', () => {
-        const rect = section.getBoundingClientRect();
-        const start = rect.top;
-        const scrollDistance = rect.height - window.innerHeight;
-
-        if (start > 0) {
-            targetProgress = 0;
-            return;
-        }
-        if (start < -scrollDistance) {
-            targetProgress = 1;
-            return;
-        }
-
-        targetProgress = Math.abs(start) / scrollDistance;
-    });
-
-    function updateScroll() {
-        smoothProgress += (targetProgress - smoothProgress) * 0.08;
-
-        let index = Math.floor(smoothProgress * total);
-        if (index >= total) index = total - 1;
-        if (index < 0) index = 0;
-
-        if (index !== activeIndex) {
-            texts[activeIndex].classList.remove('active');
-            titles[activeIndex].classList.remove('active');
-            activeIndex = index;
-            texts[activeIndex].classList.add('active');
-            titles[activeIndex].classList.add('active');
-
-            morphParticles(activeIndex);
-        }
-        requestAnimationFrame(updateScroll);
-    }
-    updateScroll();
-
-    const canvas = document.getElementById('persona-canvas');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    let width, height;
-
-    function resize() {
-        width = canvas.width = canvas.parentElement.offsetWidth;
-        height = canvas.height = canvas.parentElement.offsetHeight;
-    }
-    window.addEventListener('resize', resize);
-    resize();
-
-    const PARTICLE_COUNT = 3000;
-    let particles = [];
-
-    class Particle {
-        constructor() {
-            this.x = Math.random() * width;
-            this.y = Math.random() * height;
-            this.tx = this.x;
-            this.ty = this.y;
-            this.vx = 0;
-            this.vy = 0;
-            this.baseSize = Math.random() * 0.7 + 0.3;
-            this.size = this.baseSize;
-            this.color = 'rgba(23, 206, 184, 0.8)';
-            this.angle = Math.random() * Math.PI * 2;
-            this.speed = Math.random() * 0.5 + 0.1;
-            this.scatterTimer = 0;
-        }
-
-        update() {
-            if (this.scatterTimer > 0) {
-                this.x += (Math.random() - 0.5) * 15;
-                this.y += (Math.random() - 0.5) * 15;
-                this.scatterTimer--;
-            } else {
-                const dx = this.tx - this.x;
-                const dy = this.ty - this.y;
-                this.vx += dx * 0.04;
-                this.vy += dy * 0.04;
-                this.vx *= 0.8;
-                this.vy *= 0.8;
-
-                this.x += Math.cos(this.angle) * this.speed;
-                this.y += Math.sin(this.angle) * this.speed;
-                this.angle += 0.02;
-
-                this.x += this.vx;
-                this.y += this.vy;
-            }
-        }
-
-        draw() {
-            ctx.beginPath();
-            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-            ctx.fillStyle = this.color;
-            ctx.fill();
-        }
-    }
-
-    for (let i = 0; i < PARTICLE_COUNT; i++) {
-        particles.push(new Particle());
-    }
-
-    function getSilhouetteTargets(index) {
-        const osCanvas = document.createElement('canvas');
-        osCanvas.width = width;
-        osCanvas.height = height;
-        const osCtx = osCanvas.getContext('2d');
-
-        const cx = width / 2;
-        
-        // PADDING & CENTERING MATH:
-        // Canvas height is 600px. The total drawn humanoid height is ~512px:
-        // (Head: 72px) + (Neck space: 20px) + (Torso: 180px) + (Legs: 240px) = 512px.
-        // To center it perfectly, we leave exactly 44px of padding at the top and bottom:
-        // Top bounding limit: y = 44px
-        // Bottom bounding limit: y = 556px
-        // Midpoint of the figure is at: cy + 92px.
-        // Setting cy = height / 2 - 92 centers the figure mathematically inside the 600px frame.
-        const cy = height / 2 - 92;
-
-        osCtx.fillStyle = '#fff';
-
-        // BASE ANATOMICAL DIMENSIONS (scaled to fill 600px height beautifully):
-        let headSize = 36;          // Radius of the head (approx 72px total head diameter)
-        let shoulderWidth = 180;    // Width of the shoulders/upper torso
-        let torsoHeight = 180;      // Height of the chest/body segment
-        let legHeight = 240;        // Height of the leg rectangles
-
-        // Persona-specific modifier alterations:
-        if (index === 1) shoulderWidth = 220; // CTO has wider shoulders/presence
-        if (index === 2) headSize = 30;       // COO has slightly narrower head
-        if (index === 3) torsoHeight = 150;   // Chief Data & AI Officer torso adjustment
-        if (index === 5) shoulderWidth = 230; // Manufacturing head has robust presence
-
-        // 1. DRAW HEAD (centered at cx, spaced 20px above torso)
-        osCtx.beginPath();
-        osCtx.arc(cx, cy - torsoHeight / 2 - headSize - 20, headSize, 0, Math.PI * 2);
-        osCtx.fill();
-
-        // 2. DRAW TORSO (trapezoidal torso shape)
-        osCtx.beginPath();
-        osCtx.moveTo(cx - shoulderWidth / 2, cy - torsoHeight / 2);
-        osCtx.lineTo(cx + shoulderWidth / 2, cy - torsoHeight / 2);
-        osCtx.lineTo(cx + shoulderWidth / 2 - 25, cy + torsoHeight / 2);
-        osCtx.lineTo(cx - shoulderWidth / 2 + 25, cy + torsoHeight / 2);
-        osCtx.fill();
-
-        // 3. DRAW LEGS (symmetric wide leg rectangles)
-        osCtx.fillRect(cx - 50, cy + torsoHeight / 2, 34, legHeight);
-        osCtx.fillRect(cx + 16, cy + torsoHeight / 2, 34, legHeight);
-
-        // 4. DRAW ACCESSORIES (interactive halo/orb elements around personas)
-        if (index === 1) {
-            // CTO: Ring of high-tech connectivity
-            osCtx.beginPath();
-            osCtx.arc(cx, cy, 140, 0, Math.PI * 2);
-            osCtx.lineWidth = 8;
-            osCtx.strokeStyle = '#fff';
-            osCtx.stroke();
-        }
-        if (index === 3) {
-            // CDAIO: Glowing AI orbit particle source
-            osCtx.beginPath();
-            osCtx.arc(cx + 120, cy, 50, 0, Math.PI * 2);
-            osCtx.fill();
-        }
-        if (index === 4) {
-            // CRO: Shield of safety and risk management
-            osCtx.beginPath();
-            osCtx.moveTo(cx - 140, cy - 60);
-            osCtx.lineTo(cx + 140, cy - 60);
-            osCtx.lineTo(cx, cy + 180);
-            osCtx.fill();
-        }
-
-        const imgData = osCtx.getImageData(0, 0, width, height).data;
-        let targets = [];
-        for (let y = 0; y < height; y += 4) {
-            for (let x = 0; x < width; x += 4) {
-                const alpha = imgData[(y * width + x) * 4 + 3];
-                if (alpha > 128) {
-                    targets.push({ x, y });
-                }
-            }
-        }
-
-        targets.sort(() => Math.random() - 0.5);
-        return targets;
-    }
-
+    // Color definitions alternating Cyan and Purple brand tones
     const colors = [
-        'rgba(23, 206, 184, 0.8)', // 0: CEO (Cyan)
-        'rgba(86, 72, 216, 0.8)',  // 1: CTO (Purple)
-        'rgba(23, 206, 184, 0.8)', // 2: COO (Cyan)
-        'rgba(86, 72, 216, 0.8)',  // 3: CDAIO (Purple)
-        'rgba(23, 206, 184, 0.8)', // 4: CRO (Cyan)
-        'rgba(86, 72, 216, 0.8)'   // 5: Mfg (Purple)
+        'rgba(23, 206, 184, 0.85)', // 0: CEO (Cyan)
+        'rgba(86, 72, 216, 0.85)',  // 1: CTO (Purple)
+        'rgba(23, 206, 184, 0.85)', // 2: COO (Cyan)
+        'rgba(86, 72, 216, 0.85)',  // 3: CDAIO (Purple)
+        'rgba(23, 206, 184, 0.85)', // 4: CRO (Cyan)
+        'rgba(86, 72, 216, 0.85)'   // 5: MFG (Purple)
     ];
 
-    let currentTargets = [];
+    class PersonaCanvasInstance {
+        constructor(column, index) {
+            this.column = column;
+            this.index = index;
+            this.canvas = column.querySelector('.persona-col-canvas');
+            if (!this.canvas) return;
+            this.ctx = this.canvas.getContext('2d');
+            
+            this.particles = [];
+            this.targets = [];
 
-    function morphParticles(index) {
-        currentTargets = getSilhouetteTargets(index);
-        const color = colors[index];
+            this.init();
+        }
 
-        particles.forEach((p, i) => {
-            if (currentTargets.length > 0) {
-                const target = currentTargets[i % currentTargets.length];
-                p.tx = target.x;
-                p.ty = target.y;
+        init() {
+            // Resize canvas to match its visual element container perfectly
+            this.width = this.canvas.width = this.column.querySelector('.persona-visual-wrapper').offsetWidth || 200;
+            this.height = this.canvas.height = this.column.querySelector('.persona-visual-wrapper').offsetHeight || 250;
+
+            // Generate high-end particle target layout coordinates (perfect full-body scale)
+            this.generateTargets();
+
+            // Distribute 1000 particles for high-fidelity rendering
+            const particleCount = 1000;
+            for (let i = 0; i < particleCount; i++) {
+                const target = this.targets.length > 0 ? this.targets[i % this.targets.length] : { x: this.width / 2, y: this.height / 2 };
+                
+                this.particles.push({
+                    x: Math.random() * this.width,
+                    y: Math.random() * this.height,
+                    tx: target.x,
+                    ty: target.y,
+                    vx: 0,
+                    vy: 0,
+                    size: Math.random() * 0.7 + 0.4,
+                    color: colors[this.index],
+                    angle: Math.random() * Math.PI * 2,
+                    speed: Math.random() * 0.4 + 0.1
+                });
             }
-            p.color = color;
-            p.scatterTimer = 15 + Math.random() * 20;
-        });
-    }
 
-    function animate() {
-        ctx.clearRect(0, 0, width, height);
-        particles.forEach(p => {
-            p.update();
-            p.draw();
-        });
-        requestAnimationFrame(animate);
-    }
-
-    setTimeout(() => morphParticles(0), 100);
-    animate();
-
-})();
-
-// PERSONAS OPTION 2: THE ROTATING WHEEL
-(function () {
-    const section = document.querySelector('.personas-scroll-container-opt2');
-    if (!section) return;
-    const texts = document.querySelectorAll('.persona-text-opt2');
-    const wheel = document.querySelector('.personas-wheel');
-    const nodes = document.querySelectorAll('.wheel-node');
-    const total = texts.length;
-    let activeIndex = 0;
-
-    let targetProgress = 0;
-    let smoothProgress = 0;
-
-    // Track scroll positions for Option 2
-    window.addEventListener('scroll', () => {
-        const rect = section.getBoundingClientRect();
-        const start = rect.top;
-        const scrollDistance = rect.height - window.innerHeight;
-
-        if (start > 0) {
-            targetProgress = 0;
-            return;
-        }
-        if (start < -scrollDistance) {
-            targetProgress = 1;
-            return;
+            // Start rendering cycle
+            this.animate();
         }
 
-        targetProgress = Math.abs(start) / scrollDistance;
+        generateTargets() {
+            const osCanvas = document.createElement('canvas');
+            osCanvas.width = this.width;
+            osCanvas.height = this.height;
+            const osCtx = osCanvas.getContext('2d');
+
+            const cx = this.width / 2;
+            const cy = this.height / 2;
+
+            osCtx.fillStyle = '#ffffff';
+            osCtx.strokeStyle = '#ffffff';
+
+            // HEAD: radius 9 (centered 48px above center point)
+            osCtx.beginPath();
+            osCtx.arc(cx, cy - 48, 9, 0, Math.PI * 2);
+            osCtx.fill();
+
+            // TORSO: 36px wide, 45px tall (starts at cy - 35px, ends at cy + 10px)
+            osCtx.fillRect(cx - 18, cy - 35, 36, 45);
+
+            // LEGS: 8px wide, 55px tall (starts at cy + 18px, ends at cy + 73px)
+            osCtx.fillRect(cx - 14, cy + 18, 8, 55);
+            osCtx.fillRect(cx + 6, cy + 18, 8, 55);
+
+            // SPECIAL ROLE-BASED VISUAL ORNAMENTS:
+            if (this.index === 0) {
+                // CEO: Executive orbital ring
+                osCtx.lineWidth = 1.5;
+                osCtx.beginPath();
+                osCtx.arc(cx, cy - 48, 18, 0, Math.PI * 2);
+                osCtx.stroke();
+            } else if (this.index === 1) {
+                // CTO: Cybernetic side connectivity dots
+                osCtx.beginPath();
+                osCtx.arc(cx - 28, cy - 20, 4, 0, Math.PI * 2);
+                osCtx.arc(cx + 28, cy - 20, 4, 0, Math.PI * 2);
+                osCtx.fill();
+            } else if (this.index === 2) {
+                // COO: Solid operations foundational shelf
+                osCtx.fillRect(cx - 32, cy + 73, 64, 3);
+            } else if (this.index === 3) {
+                // CDAIO: Intersecting AI data ellipses
+                osCtx.lineWidth = 1.2;
+                osCtx.beginPath();
+                osCtx.arc(cx, cy - 48, 15, 0, Math.PI * 2);
+                osCtx.stroke();
+                osCtx.beginPath();
+                osCtx.arc(cx, cy - 12, 26, 0, Math.PI * 2);
+                osCtx.stroke();
+            } else if (this.index === 4) {
+                // CRO: Bounding hex/shield box
+                osCtx.lineWidth = 1.2;
+                osCtx.strokeRect(cx - 26, cy - 38, 52, 114);
+            } else if (this.index === 5) {
+                // MFG: Heavy structural shoulder beam
+                osCtx.fillRect(cx - 24, cy - 35, 48, 6);
+            }
+
+            // Extract target coordinates from matching pixel colors
+            const imgData = osCtx.getImageData(0, 0, this.width, this.height);
+            const data = imgData.data;
+
+            for (let y = 0; y < this.height; y += 2) {
+                for (let x = 0; x < this.width; x += 2) {
+                    const idx = (y * this.width + x) * 4;
+                    if (data[idx] > 200) {
+                        this.targets.push({ x, y });
+                    }
+                }
+            }
+
+            // Shuffle targets randomly so particles populate the entire full body instead of just the top half
+            this.targets.sort(() => Math.random() - 0.5);
+        }
+
+        animate() {
+            this.ctx.clearRect(0, 0, this.width, this.height);
+
+            this.particles.forEach((p) => {
+                // Return particles back to target position
+                const dx = p.tx - p.x;
+                const dy = p.ty - p.y;
+                p.vx += dx * 0.05;
+                p.vy += dy * 0.05;
+                
+                // Friction damping
+                p.vx *= 0.82;
+                p.vy *= 0.82;
+
+                // Cybernetic shimmering micro-motion
+                p.x += Math.cos(p.angle) * p.speed;
+                p.y += Math.sin(p.angle) * p.speed;
+                p.angle += 0.04;
+
+                p.x += p.vx;
+                p.y += p.vy;
+
+                // Draw fine grain dust particle
+                this.ctx.beginPath();
+                this.ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                this.ctx.fillStyle = p.color;
+                this.ctx.fill();
+            });
+
+            requestAnimationFrame(() => this.animate());
+        }
+    }
+
+    // Initialize individual instances for all columns
+    columns.forEach((col, idx) => {
+        new PersonaCanvasInstance(col, idx);
     });
 
-    // Lerp-smooth progress update loop specifically for wheel rotations
-    function updateScroll() {
-        smoothProgress += (targetProgress - smoothProgress) * 0.08;
-
-        // Rotation is progress * -360 degrees
-        const rotation = smoothProgress * -360;
-        
-        // Feed the rotation value directly into CSS custom variables
-        wheel.style.setProperty('--rotation', rotation);
-
-        // Map scroll percentage directly to index (0-5)
-        let index = Math.floor(smoothProgress * total);
-        if (index >= total) index = total - 1;
-        if (index < 0) index = 0;
-
-        if (index !== activeIndex) {
-            // Swap active classes for both labels and left descriptive texts
-            texts[activeIndex].classList.remove('active');
-            nodes[activeIndex].classList.remove('active');
-            
-            activeIndex = index;
-            
-            texts[activeIndex].classList.add('active');
-            nodes[activeIndex].classList.add('active');
-        }
-        requestAnimationFrame(updateScroll);
+    // Arrow controls navigation scroll (Personas)
+    const row = document.querySelector('.personas-row');
+    const prevBtn = document.querySelector('.prev-persona');
+    const nextBtn = document.querySelector('.next-persona');
+    if (row && prevBtn && nextBtn) {
+        prevBtn.addEventListener('click', () => {
+            row.scrollBy({ left: -350, behavior: 'smooth' });
+        });
+        nextBtn.addEventListener('click', () => {
+            row.scrollBy({ left: 350, behavior: 'smooth' });
+        });
     }
-    updateScroll();
 
-    // Click interactive nodes to automatically scroll and spin the wheel
-    nodes.forEach((node) => {
-        node.addEventListener('click', () => {
-            const idx = parseInt(node.getAttribute('data-index'));
-            const rect = section.getBoundingClientRect();
-            const scrollDistance = rect.height - window.innerHeight;
-            
-            // Map index directly to target position with a slight threshold offset
-            const targetFraction = idx / total + 0.05;
-            const targetY = window.scrollY + rect.top + (targetFraction * scrollDistance);
-            
-            window.scrollTo({
-                top: targetY,
-                behavior: 'smooth'
+    // Arrow controls navigation scroll (Use Cases)
+    const ucGrid = document.querySelector('.uc-grid');
+    const prevUcBtn = document.querySelector('.prev-uc');
+    const nextUcBtn = document.querySelector('.next-uc');
+    if (ucGrid && prevUcBtn && nextUcBtn) {
+        prevUcBtn.addEventListener('click', () => {
+            ucGrid.scrollBy({ left: -400, behavior: 'smooth' });
+        });
+        nextUcBtn.addEventListener('click', () => {
+            ucGrid.scrollBy({ left: 400, behavior: 'smooth' });
+        });
+    }
+
+    // Arrow controls navigation scroll (Insights)
+    const insGrid = document.querySelector('.ins-grid');
+    const prevInsBtn = document.querySelector('.prev-ins');
+    const nextInsBtn = document.querySelector('.next-ins');
+    const insDots = document.querySelectorAll('.ins-dot');
+
+    if (insGrid && prevInsBtn && nextInsBtn) {
+        prevInsBtn.addEventListener('click', () => {
+            insGrid.scrollBy({ left: -380, behavior: 'smooth' });
+        });
+        nextInsBtn.addEventListener('click', () => {
+            insGrid.scrollBy({ left: 380, behavior: 'smooth' });
+        });
+
+        // Click on dots to scroll to specific slide
+        insDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                const cardWidth = insGrid.querySelector('.ins-card').offsetWidth + 32; // width + gap
+                insGrid.scrollTo({
+                    left: index * cardWidth,
+                    behavior: 'smooth'
+                });
             });
         });
-    });
+
+        // Dynamic dot highlighting on scroll
+        insGrid.addEventListener('scroll', () => {
+            const cardWidth = insGrid.querySelector('.ins-card').offsetWidth + 32;
+            const scrollIndex = Math.round(insGrid.scrollLeft / cardWidth);
+            insDots.forEach((dot, idx) => {
+                if (idx === scrollIndex) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        });
+    }
 })();

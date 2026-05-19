@@ -196,11 +196,29 @@
     <!-- USE CASES -->
     <section id="use-cases">
         <div class="container">
-            <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:60px">
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:60px;width:100%">
                 <div>
-
-                    <h2 class="sec-h reveal" style="max-width:600px;margin-bottom:0">Elevate operations
-                        with confidence in outcomes</h2>
+                    <h2 class="sec-h reveal" style="max-width:600px;margin-bottom:0;text-align:left;margin:0 auto">
+                        Elevate operations with confidence in outcomes</h2>
+                </div>
+                <!-- Right side: Navigation Arrows -->
+                <div class="uc-nav" style="display: flex; gap: 16px; margin-bottom: 10px;">
+                    <button class="personas-nav-btn prev-uc" aria-label="Previous Use Case"
+                        style="background: none; border: 1px solid rgba(255,255,255,0.15); border-radius: 50%; width: 56px; height: 56px; display: flex; justify-content: center; align-items: center; cursor: pointer; color: var(--ghost); transition: all 0.3s ease;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="19" y1="12" x2="5" y2="12"></line>
+                            <polyline points="12 19 5 12 12 5"></polyline>
+                        </svg>
+                    </button>
+                    <button class="personas-nav-btn next-uc" aria-label="Next Use Case"
+                        style="background: none; border: 1px solid rgba(255,255,255,0.15); border-radius: 50%; width: 56px; height: 56px; display: flex; justify-content: center; align-items: center; cursor: pointer; color: var(--ghost); transition: all 0.3s ease;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </button>
                 </div>
             </div>
             <div class="uc-grid">
@@ -371,185 +389,167 @@
     </section>
 
     <!-- PERSONAS -->
-    <section id="personas">
-        <div class="personas-scroll-container">
-            <div class="personas-sticky-content">
-                <div class="pattern45"></div>
-                <div class="container personas-layout"
-                    style="position:relative;z-index:1;height:100%;display:flex;align-items:stretch;">
-
-                    <div class="personas-left">
-                        <h2 class="sec-h" style="max-width:500px">Solve what matters most to you</h2>
-                        <div class="personas-text-wrapper">
-                            <div class="persona-text active" data-index="0">
-                                <div class="p-desc">Align enterprise execution to strategy where every decision drives
-                                    measurable business outcomes.</div>
-                            </div>
-                            <div class="persona-text" data-index="1">
-                                <div class="p-desc">Unify systems and data into a single intelligence layer that turns
-                                    technology investments into business outcomes.</div>
-                            </div>
-                            <div class="persona-text" data-index="2">
-                                <div class="p-desc">Run operations in real time with automated decisions that improve
-                                    efficiency and reduce downtime.</div>
-                            </div>
-                            <div class="persona-text" data-index="3">
-                                <div class="p-desc">Move from insights to action by operationalizing data, models, and
-                                    AI across the enterprise.</div>
-                            </div>
-                            <div class="persona-text" data-index="4">
-                                <div class="p-desc">Detect and act on risk in real time to reduce exposure and
-                                    strengthen compliance.</div>
-                            </div>
-                            <div class="persona-text" data-index="5">
-                                <div class="p-desc">Prevent disruptions before they happen and continuously optimize
-                                    production performance.</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="personas-right">
-                        <div class="persona-canvas-wrapper">
-                            <canvas id="persona-canvas"></canvas>
-                        </div>
-                        <div class="persona-titles-wrapper">
-                            <div class="persona-title-block active" data-index="0">
-                                <div class="p-title">CEO</div>
-                            </div>
-                            <div class="persona-title-block" data-index="1">
-                                <div class="p-title">CTO</div>
-                            </div>
-                            <div class="persona-title-block" data-index="2">
-                                <div class="p-title">COO</div>
-                            </div>
-                            <div class="persona-title-block" data-index="3">
-                                <div class="p-title">Chief Data &amp;<br>AI Officer</div>
-                            </div>
-                            <div class="persona-title-block" data-index="4">
-                                <div class="p-title">Chief Risk<br>Officer</div>
-                            </div>
-                            <div class="persona-title-block" data-index="5">
-                                <div class="p-title">Head of<br>Manufacturing</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+    <section id="personas" style="padding: 80px 0;">
+        <div class="pattern45"></div>
+        <div class="personas-header-container"
+            style="margin: 0 80px 0px 80px; display: flex; justify-content: space-between; align-items: flex-end;">
+            <!-- Left side: H2 left aligned -->
+            <h2 class="sec-h reveal" style="max-width: 700px; margin: 0; text-align: left; line-height: 1.2;">Solve
+                what<br>matters most to you</h2>
+            <!-- Right side: Navigation Arrows -->
+            <div class="personas-nav" style="display: flex; gap: 16px; margin-bottom: 10px;">
+                <button class="personas-nav-btn prev-persona" aria-label="Previous Persona"
+                    style="background: none; border: 1px solid rgba(255,255,255,0.15); border-radius: 50%; width: 56px; height: 56px; display: flex; justify-content: center; align-items: center; cursor: pointer; color: var(--mist); transition: all 0.3s ease;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                </button>
+                <button class="personas-nav-btn next-persona" aria-label="Next Persona"
+                    style="background: none; border: 1px solid rgba(255,255,255,0.15); border-radius: 50%; width: 56px; height: 56px; display: flex; justify-content: center; align-items: center; cursor: pointer; color: var(--mist); transition: all 0.3s ease;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </button>
             </div>
         </div>
-    </section>
 
-    <!-- PERSONAS OPTION 2: THE ROTATING WHEEL -->
-    <section id="personas-opt2" class="personas-scroll-container-opt2">
-        <div class="personas-sticky-content">
-            <div class="pattern45"></div>
-            <div class="container">
-                <div class="personas-layout">
-                    <!-- Left Column: Dynamic text representation -->
-                    <div class="personas-left">
-                        <h2 class="sec-h" style="max-width:500px">Solve what matters most to you (Wheel Option)</h2>
-                        <div class="personas-text-wrapper">
-                            <div class="persona-text-opt2 active" data-index="0">
-                                <div class="p-desc" style="font-size: 16px;">Align enterprise execution to strategy
-                                    where every decision drives measurable business outcomes.</div>
-                            </div>
-                            <div class="persona-text-opt2" data-index="1">
-                                <div class="p-desc" style="font-size: 16px;">Unify systems and data into a single
-                                    intelligence layer that turns technology investments into business outcomes.</div>
-                            </div>
-                            <div class="persona-text-opt2" data-index="2">
-                                <div class="p-desc" style="font-size: 16px;">Run operations in real time with automated
-                                    decisions that improve efficiency and reduce downtime.</div>
-                            </div>
-                            <div class="persona-text-opt2" data-index="3">
-                                <div class="p-desc" style="font-size: 16px;">Move from insights to action by
-                                    operationalizing data, models, and AI across the enterprise.</div>
-                            </div>
-                            <div class="persona-text-opt2" data-index="4">
-                                <div class="p-desc" style="font-size: 16px;">Detect and act on risk in real time to
-                                    reduce exposure and strengthen compliance.</div>
-                            </div>
-                            <div class="persona-text-opt2" data-index="5">
-                                <div class="p-desc" style="font-size: 16px;">Prevent disruptions before they happen and
-                                    continuously optimize production performance.</div>
-                            </div>
-                        </div>
-                    </div>
+        <div class="personas-row">
+            <!-- Persona 1: CEO -->
+            <div class="persona-col reveal" data-index="0">
+                <div class="persona-visual-wrapper">
+                    <canvas class="persona-col-canvas" data-index="0"></canvas>
+                </div>
+                <div class="persona-col-content">
+                    <h3 class="persona-col-title">CEO</h3>
+                    <p class="persona-col-desc">Align enterprise execution to strategy where every decision drives
+                        measurable business outcomes.</p>
+                </div>
+            </div>
 
-                    <!-- Right Column: Rotating Wheel with 6 floating nodes -->
-                    <div class="personas-right-opt2">
-                        <div class="wheel-outer-wrapper">
-                            <div class="personas-wheel">
-                                <div class="wheel-ring"></div>
-                                <div class="wheel-node active" data-index="0" style="--angle: 0deg;">
-                                    <div class="node-dot"></div>
-                                    <div class="node-label">CEO</div>
-                                </div>
-                                <div class="wheel-node" data-index="1" style="--angle: 60deg;">
-                                    <div class="node-dot"></div>
-                                    <div class="node-label">CTO</div>
-                                </div>
-                                <div class="wheel-node" data-index="2" style="--angle: 120deg;">
-                                    <div class="node-dot"></div>
-                                    <div class="node-label">COO</div>
-                                </div>
-                                <div class="wheel-node" data-index="3" style="--angle: 180deg;">
-                                    <div class="node-dot"></div>
-                                    <div class="node-label">CDAIO</div>
-                                </div>
-                                <div class="wheel-node" data-index="4" style="--angle: 240deg;">
-                                    <div class="node-dot"></div>
-                                    <div class="node-label">CRO</div>
-                                </div>
-                                <div class="wheel-node" data-index="5" style="--angle: 300deg;">
-                                    <div class="node-dot"></div>
-                                    <div class="node-label">MFG</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+            <!-- Persona 2: CTO -->
+            <div class="persona-col reveal" data-index="1" style="transition-delay: 0.05s;">
+                <div class="persona-visual-wrapper">
+                    <canvas class="persona-col-canvas" data-index="1"></canvas>
+                </div>
+                <div class="persona-col-content">
+                    <h3 class="persona-col-title">CTO</h3>
+                    <p class="persona-col-desc">Unify systems and data into a single intelligence layer that turns
+                        technology investments into business outcomes.</p>
+                </div>
+            </div>
+
+            <!-- Persona 3: COO -->
+            <div class="persona-col reveal" data-index="2" style="transition-delay: 0.1s;">
+                <div class="persona-visual-wrapper">
+                    <canvas class="persona-col-canvas" data-index="2"></canvas>
+                </div>
+                <div class="persona-col-content">
+                    <h3 class="persona-col-title">COO</h3>
+                    <p class="persona-col-desc">Run operations in real time with automated decisions that improve
+                        efficiency and reduce downtime.</p>
+                </div>
+            </div>
+
+            <!-- Persona 4: CDAIO -->
+            <div class="persona-col reveal" data-index="3" style="transition-delay: 0.15s;">
+                <div class="persona-visual-wrapper">
+                    <canvas class="persona-col-canvas" data-index="3"></canvas>
+                </div>
+                <div class="persona-col-content">
+                    <h3 class="persona-col-title">CDAIO</h3>
+                    <p class="persona-col-desc">Move from insights to action by operationalizing data, models, and AI
+                        across the enterprise.</p>
+                </div>
+            </div>
+
+            <!-- Persona 5: CRO -->
+            <div class="persona-col reveal" data-index="4" style="transition-delay: 0.2s;">
+                <div class="persona-visual-wrapper">
+                    <canvas class="persona-col-canvas" data-index="4"></canvas>
+                </div>
+                <div class="persona-col-content">
+                    <h3 class="persona-col-title">Chief Risk Officer</h3>
+                    <p class="persona-col-desc">Detect and act on risk in real time to reduce exposure and strengthen
+                        compliance.</p>
+                </div>
+            </div>
+
+            <!-- Persona 6: MFG -->
+            <div class="persona-col reveal" data-index="5" style="transition-delay: 0.25s;">
+                <div class="persona-visual-wrapper">
+                    <canvas class="persona-col-canvas" data-index="5"></canvas>
+                </div>
+                <div class="persona-col-content">
+                    <h3 class="persona-col-title">Head of MFG</h3>
+                    <p class="persona-col-desc">Prevent disruptions before they happen and continuously optimize
+                        production performance.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- INSIGHTS -->
+    <!-- INSIGHTS -->
     <section id="insights">
         <div class="container">
-            <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:60px">
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:48px">
                 <div>
-                    <!-- <div class="sec-label reveal">Insights</div> -->
-                    <h2 class="sec-h reveal" style="margin-bottom:0">Featured executive insights</h2>
+                    <h2 class="sec-h reveal"
+                        style="margin-bottom:0; color: var(--mist); font-family: 'Outfit', sans-serif; font-size: 44px; font-weight: 200;">
+                        Industry-Leading Thought <br> Leadership</h2>
+                </div>
+                <!-- Right side: Navigation Arrows -->
+                <div class="ins-nav" style="display: flex; gap: 16px; margin-bottom: 10px;">
+                    <button class="personas-nav-btn prev-ins" aria-label="Previous Insight"
+                        style="background: none; border: 1px solid rgba(255,255,255,0.15); border-radius: 50%; width: 56px; height: 56px; display: flex; justify-content: center; align-items: center; cursor: pointer; color: var(--ghost); transition: all 0.3s ease;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="19" y1="12" x2="5" y2="12"></line>
+                            <polyline points="12 19 5 12 12 5"></polyline>
+                        </svg>
+                    </button>
+                    <button class="personas-nav-btn next-ins" aria-label="Next Insight"
+                        style="background: none; border: 1px solid rgba(255,255,255,0.15); border-radius: 50%; width: 56px; height: 56px; display: flex; justify-content: center; align-items: center; cursor: pointer; color: var(--ghost); transition: all 0.3s ease;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </button>
                 </div>
             </div>
             <div class="ins-grid">
                 <div class="ins-card reveal">
                     <div class="ins-img-wrapper">
                         <img src="Images/insight_case_study.png" alt="Case Study" class="ins-img">
-                        <div class="ins-tag">Case Study</div>
+                        <div class="ins-tag">INDUSTRY REPORT</div>
                     </div>
-                    <div class="ins-title">How a global nonprofit leveraged cloud, data, and analytics to transform
-                        operations — proving purpose with precision.</div>
-                    <a href="#" class="link-arr">Know more <span class="dm"
+                    <div class="ins-title">The Future of Data Monetisation in Financial Services</div>
+                    <a href="#" class="link-arr" style="margin-top: 16px;">Know more <span class="dm"
                             style="width:5px;height:5px;background:var(--cyan)"></span></a>
                 </div>
                 <div class="ins-card reveal" style="transition-delay:0.12s">
                     <div class="ins-img-wrapper">
                         <img src="Images/insight_whitepaper.png" alt="Whitepaper" class="ins-img">
-                        <div class="ins-tag">Whitepaper</div>
+                        <div class="ins-tag">INDUSTRY REPORT</div>
                     </div>
                     <div class="ins-title">From Insight to Action: Why Enterprises Need Decision Systems, Not
-                        Dashboards.</div>
-                    <a href="#" class="link-arr">Know more <span class="dm"
+                        Dashboards</div>
+                    <a href="#" class="link-arr" style="margin-top: 16px;">Know more <span class="dm"
                             style="width:5px;height:5px;background:var(--cyan)"></span></a>
                 </div>
                 <div class="ins-card reveal" style="transition-delay:0.24s">
                     <div class="ins-img-wrapper">
                         <img src="Images/insight_blog.png" alt="Blog" class="ins-img">
-                        <div class="ins-tag">Blog</div>
+                        <div class="ins-tag">INDUSTRY REPORT</div>
                     </div>
                     <div class="ins-title">Closing the Loop: How Real-Time Decisions Are Transforming Enterprise
-                        Operations.</div>
-                    <a href="#" class="link-arr">Know more <span class="dm"
+                        Operations</div>
+                    <a href="#" class="link-arr" style="margin-top: 16px;">Know more <span class="dm"
                             style="width:5px;height:5px;background:var(--cyan)"></span></a>
                 </div>
             </div>
